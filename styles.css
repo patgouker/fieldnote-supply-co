@@ -1,0 +1,204 @@
+/* The star (*) is called the universal selector. A selector is a part before the curly brace that picks which parts of the page to style. The star picks every element. We use it to wipe out the browser's built-in spacing so we start from a clean slate. */
+* {
+  /* Every element is a box. This line says "when i set a width, include the padding and border in that width." It stops boxes from getting mysteriously wider than we asked. */
+  box-sizing: border-box;
+}
+body {
+  /* margin is the empty space OUTSIDE and the element's edge, pushing neighbors away. 0 removes the browser's default outside space. Every line ends with a semicolon (;), like a period at the end of a sentence. */
+  margin: 0;
+  /* background-color fills the space behind the content.
+    #f6f4ec is an almost muted white that isn't hard on the eyes. */
+  background-color: #f6f4ec;
+  /* font-family picks the typeface (style of letters). The browser tries Arial first, then Helvetica, then any plain sans-serif  font. Sans-serif means letters without little feet on the ends. */
+  font-family: Arial, Helvetica, sans-serif;
+  /* line-height sets the space between lines of text. 1.6 means 1.6 times the letter size, which makes paragraphs easier to read. */
+  line-height: 1.6;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  /* Headings get different typefaces (styles of letters). Georgia is a serif font (letters with little feet). Font names need quotation marks. */
+  font-family: Georgia, "Times New Roman", Serif;
+  line-height: 1.1;
+}
+.hero {
+  /* Center the content vertically and line it up on the left. */
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  /* Give the hero room to grow if the headline wraps. */
+  min-height: 28rem;
+  /* Keep the hero text aligned with the gear section below. */
+  padding: 4rem max(6%, calc((100% - 72rem) / 2));
+  /* Keep white text readable even if the photo fails to load. */
+  color: #fff;
+  background-color: #203a32;
+  /* Darken the left side of the photo behind the headline. */
+  background-image:
+    linear-gradient(90deg, rgba(15, 32, 26, 0.88), rgba(15, 32, 26, 0.55)),
+    url("images/hero.jpg");
+  /* Fill the hero with the photo and keep the crop centered. */
+  background-size: cover;
+  background-position: center;
+}
+.brand-name {
+  /* Leave space between the company name and the headline. */
+  margin: 0 0 1.25rem;
+  /* Use a small, gold label against the dark hero image. */
+  color: #f1d39f;
+  font-size: 0.875rem;
+  font-weight: bold;
+  /* Space out the uppercase letters. */
+  letter-spacing: 0.14rem;
+  text-transform: uppercase;
+}
+.hero h1 {
+  /* Scale the headline with the screen width, from 3rem up to 6rem. */
+  font-size: clamp(3rem, 7vw, 6rem);
+  text-wrap: balance;
+}
+.hero h1 + p {
+  /* Keep the intro short enough to read comfortably on wide screens. */
+  max-width: 44ch;
+  /* Leave space above the intro and a little more before the gear link. */
+  margin: 1rem 0 1.5rem;
+  font-size: 1.125rem;
+}
+.hero-link {
+  /* Give the link a padded, rounded button shape. */
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.35rem;
+  /* Use dark green text on a gold background. */
+  background-color: #efd199;
+  color: #20352c;
+  /* Make the label bold and remove the default link underline. */
+  font-weight: bold;
+  text-decoration: none;
+}
+.hero-link:hover {
+  /* Lighten the gear link and underline its text when the pointer is over it. */
+  background-color: #ffe4b5;
+  text-decoration: underline;
+}
+#gear {
+  /* Use 88% of the page width and cap the section at 72rem. */
+  width: 88%;
+  max-width: 72rem;
+  /* Center the gear section horizontally. */
+  margin: 0 auto;
+  /* Add space above and below the gear content. */
+  padding: 4rem 0;
+}
+#gear h2 {
+  /* Scale the “Overnight essentials” heading with the screen width, from 2rem to 3.25rem. */
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+#gear > p {
+  /* Leave a small gap below the heading and a larger gap before the cards. */
+  margin: 0.75rem 0 2rem;
+}
+.gear-grid {
+  /* Arrange the gear cards in four equal-width columns on wide screens. */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Keep the same spacing between rows and columns. */
+  gap: 1.25rem;
+}
+.gear-card {
+  /* Clip the photo to the card’s rounded corners. */
+  overflow: hidden;
+  border: 1px solid #d5d8cc;
+  /* Help each card stand out against the page with a light border and background. */
+  border-radius: 0.5rem;
+  background-color: #fffef9;
+}
+.gear-card img {
+  /* Remove the small gap below the photo and fill the card’s width. */
+  display: block;
+  width: 100%;
+  /* Give each photo a 4:3 frame and crop it to fit without stretching. */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.gear-card h3 {
+  /* Align the heading with the card text and leave a small gap below it. */
+  margin: 1.25rem 1.25rem 0.5rem;
+  font-size: 1.5rem;
+}
+.gear-card p {
+  /* Align the description with the card heading and leave space at the bottom. */
+  margin: 0 1.25rem 1.5rem;
+}
+.about {
+  /* Set the About section apart with a dark green background and light text. */
+  background-color: #203a32;
+  color: #fffef9;
+  /* Center the text and leave room above, below, and on both sides. */
+  text-align: center;
+  padding: 4rem 6%;
+}
+.section-label {
+  /* Use small, bold gold text for the label above the About heading. */
+  color: #f1d39f;
+  font-size: 0.875rem;
+  font-weight: bold;
+  /* Display the label in uppercase with extra space between letters. */
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.about h2 {
+  /* Make the heading stand out from the About text. */
+  font-size: 2.5rem;
+  /* Leave space above the heading and a little more below it. */
+  margin: 1rem 0 1.25rem;
+}
+.about p {
+  /* Keep paragraphs centered and limit line length on wide screens. */
+  max-width: 650px;
+  margin: 1rem auto;
+  /* Give each line of text room to breathe. */
+  line-height: 1.7;
+}
+footer {
+  /* Leave space around the copyright text. */
+  padding: 1.5rem 6%;
+  /* Use a darker green than the About section to mark the end of the page. */
+  background-color: #142820;
+  color: #fffef9;
+  text-align: center;
+}
+footer p {
+  /* Let the footer’s padding control the space around the copyright text. */
+  margin: 0;
+}
+/* At 60rem wide or less, switch from four columns to two so each card has more room. */
+@media (max-width: 60rem) {
+  .gear-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Adjust the layout for screens 38rem wide or smaller. */
+@media (max-width: 38rem) {
+  .hero {
+    /* Let the hero take up less vertical space. */
+    min-height: 24rem;
+  }
+  #gear {
+    /* Reduce the space above and below the gear section. */
+    padding: 2.5rem 0;
+  }
+  .gear-grid {
+    /* Stack the gear cards in one column. */
+    grid-template-columns: 1fr;
+  }
+  .about {
+    /* Reduce vertical padding and keep the side padding at 6%. */
+    padding: 2.5rem 6%;
+  }
+  .about h2 {
+    /* Use a smaller heading on narrow screens. */
+    font-size: 2rem;
+  }
+}
